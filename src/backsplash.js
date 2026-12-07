@@ -1,3 +1,4 @@
+import { cornerReturnPanel } from './corner-layout.js';
 // Geometry in metres, in the same wall coordinates as module placement.
 export const PANEL_THICKNESS_MM=6;
 export const DEFAULT_PANEL_HEIGHT=600;
@@ -21,6 +22,14 @@ export function layoutBacksplash(items,room,getModule,getSpan,height=600,topThic
       const left=Math.max(-half,center-span.width/2),right=Math.min(half,center+span.width/2);
       return right-left>EPS&&top-bottom>EPS?[{wallId,left,right,bottom,top}]:[];
     });
+    for(const i of items){
+      const m=getModule(i.moduleId,i);
+      if(!m?.cornerSide||!m.worktop)continue;
+      const r=cornerReturnPanel(i,m,room);
+      if(r?.wallId!==wallId)continue;
+      const bottom=(m.height+(i.elevation||0)+topThickness)/1000,top=Math.min(room.height/1000,bottom+normalizePanelHeight(height)/1000);
+      if(top>bottom+EPS)pieces.push({...r,bottom,top});
+    }
     if(includeStove){
       const worktops=[...pieces];
       for(const i of items.filter(i=>i.wallId===wallId)){

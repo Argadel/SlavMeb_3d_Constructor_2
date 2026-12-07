@@ -172,3 +172,5 @@ body.material-modal-open{overflow:hidden}
 .pricing-status{font-size:11px;color:var(--muted);line-height:1.5}.pricing-status:not(:empty){margin-top:9px}.promo-summary{margin-top:8px}.promo-saving{color:var(--red)}.promo-row-old b,.old-price{text-decoration:line-through;text-decoration-thickness:1.5px;color:#6d6761}.promo-row-old,.promo-saving{align-items:center}.promo-row-old-bottom{border-bottom:none;padding-bottom:2px}.promo-summary + .spec-total{padding-top:12px}
 
 .promo-period{font-size:10.5px;line-height:1.4;font-weight:600;color:#a64549;font-variant-numeric:tabular-nums}
+
+.catalog-pending{font-size:11px;line-height:1.45;color:var(--muted);background:var(--soft);border-radius:8px;padding:8px}.catalog-btn:disabled{opacity:.55;cursor:not-allowed;background:#777b80;border-color:#777b80}

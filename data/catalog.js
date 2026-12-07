@@ -1,3 +1,4 @@
+import { CORNER_MODULES } from './corners.js';
 export const CATALOG = [
   {
     id: '1.1.1',
@@ -351,6 +352,7 @@ export const CATALOG = [
     appliance: 'oven',
     sourceNote: 'КМ прайс 06.08.xlsx, лист 5, строка 13: ПД_2Д_2518, арт. 3.3.1, 600×550×2518 мм, 7550 ₽.'
   }
+  ,...CORNER_MODULES
 ];
 
 // Материалы обновлены по каталогам производителей на 13.11.2026.

@@ -9,9 +9,11 @@ import { APPLIANCES, APPLIANCE_FIELDS, applianceLimits, normalizeAppliance, plac
 import { layoutWorktopRuns, calculateWorktopOrder } from './worktop-order.js';
 import { WORKTOP_STOCK_PRICES } from '../data/worktop-prices.js';
 import { calculateDiscount, formatPromoPeriod } from './pricing.js';
+import { isCorner, cornerAnchor, cornerTopSpan, cornerReturn, limitPerpendicularOverhang } from './corner-layout.js';
 import { ALUMINUM_TILE, makeAluminumGrain, aluminumFaceScale } from './aluminum.js';
 
 const MM = 0.001;
+const PLINTH_THICKNESS=.018, PLINTH_INSET=.015, PLINTH_JOIN_TOLERANCE=.003;
 const fmt = new Intl.NumberFormat('ru-RU');
 const WALL_NAMES = { north:'Северная', east:'Правая', south:'Южная', west:'Левая' };
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -100,13 +102,13 @@ async function refreshPricing(){
   try{
     const r=await fetch('./api/prices',{cache:'no-store'});if(!r.ok)throw Error('price API');
     const data=await r.json();
-    if(!CATALOG.every(m=>Number.isInteger(data.prices?.[m.id])&&data.prices[m.id]>0)||![1000,1500].every(n=>Number.isInteger(data.worktops?.[n])&&data.worktops[n]>0))throw Error('invalid prices');
+    if(!CATALOG.filter(m=>m.price!==null).every(m=>Number.isInteger(data.prices?.[m.id])&&data.prices[m.id]>0)||![1000,1500].every(n=>Number.isInteger(data.worktops?.[n])&&data.worktops[n]>0))throw Error('invalid prices');
     const signature=JSON.stringify([data.revision,data.promo?.active]);
     document.getElementById('pricing-status').textContent='';
     if(signature===pricingSignature)return;
     // Do not overwrite dimensions the customer is currently typing.
     if(drag || document.activeElement?.matches('input, textarea, select, [contenteditable=true]'))return;
-    for(const m of CATALOG)m.price=data.prices[m.id];
+    for(const m of CATALOG)if(m.price!==null)m.price=data.prices[m.id];
     currentStockPrices=[1000,1500].map(length=>({length,price:data.worktops[length]}));
     currentPromo=data.promo;pricingSignature=signature;worktopPlanCache.clear();updateSidebar();
   }catch(e){document.getElementById('pricing-status').textContent='Не удалось обновить цены. Расчёт предварительный.';}
@@ -292,17 +294,28 @@ function renderCatalog(){
     const selectedModule=group.variants.find(v=>v.id===selectedId) || group.variants[0];
     const card = document.createElement('div');
     card.className = 'catalog-card catalog-card-compact';
-    const optionOptions = group.variants.map(v=>`<option value="${v.id}" ${v.id===selectedModule.id?'selected':''}>${getModuleOptionLabel(v)}</option>`).join('');
+    const variants=selectedModule.cornerSide?group.variants.filter(v=>v.cornerSide===selectedModule.cornerSide):group.variants;
+    const optionOptions = variants.map(v=>`<option value="${v.id}" ${v.id===selectedModule.id?'selected':''}>${getModuleOptionLabel(v, false)}</option>`).join('');
+    const sides=selectedModule.cornerSide?[...new Map(group.variants.map(v=>[v.cornerSide,v.cornerSideLabel])).entries()]:[];
     card.innerHTML = `
       <div class="catalog-preview catalog-preview-large"><img class="catalog-model-image" alt="" decoding="async" hidden><span class="catalog-preview-status">Загрузка превью…</span></div>
       <div class="catalog-main catalog-main-compact">
         <div class="catalog-name catalog-name-compact">${group.label}</div>
+        ${sides.length?`<select class="catalog-size-select catalog-side-select" aria-label="Сторона стыковки">${sides.map(([id,label])=>`<option value="${id}" ${id===selectedModule.cornerSide?'selected':''}>${label==='правый'?'Правый вариант':'Левый вариант'}</option>`).join('')}</select>`:''}
         ${selectedModule.isAppliance?'':`<div class="catalog-option-row catalog-option-row-compact">
-          <select class="catalog-size-select" ${group.variants.length===1?'disabled':''} aria-label="Размер модуля">${optionOptions}</select>
+          <select class="catalog-size-select" ${variants.length===1?'disabled':''} aria-label="Размер модуля">${optionOptions}</select>
         </div>`}
       </div>
-      <button class="btn btn-primary btn-full catalog-btn">${selectedModule.isAppliance?'Добавить в проект':'Добавить модуль'}</button>`;
-    const select=card.querySelector('.catalog-size-select');
+      ${selectedModule.catalogOnly?`<div class="catalog-pending">${selectedModule.pendingReason}</div>`:selectedModule.combinedAntresol?'<div class="catalog-pending">Разделение фасадов предварительное.</div>':''}
+      <button ${selectedModule.catalogOnly?'disabled':''} class="btn btn-primary btn-full catalog-btn">${selectedModule.catalogOnly?'Требуется уточнение':selectedModule.isAppliance?'Добавить в проект':'Добавить модуль'}</button>`;
+    const sideSelect=card.querySelector('.catalog-side-select');
+    if(sideSelect)sideSelect.onchange=e=>{
+      const available=group.variants.filter(v=>v.cornerSide===e.target.value);
+      const size=selectedModule.sku.split('_').at(-1);
+      const next=available.find(v=>v.sku.split('_').at(-1)===size)||available.find(v=>!v.catalogOnly)||available[0];
+      if(next){state.catalogSelections[getCatalogSelectionKey(group)]=next.id;renderCatalog();saveLocal();}
+    };
+    const select=card.querySelector('.catalog-option-row .catalog-size-select');
     if(select){
       select.onchange = e => {
         state.catalogSelections[getCatalogSelectionKey(group)] = e.target.value;
@@ -345,7 +358,7 @@ function getCatalogSelectionKey(group){
 function getSelectedCatalogModuleId(group){
   const selected=state.catalogSelections[getCatalogSelectionKey(group)];
   if(selected && group.variants.some(v=>v.id===selected)) return selected;
-  const fallback=group.variants[0]?.id || null;
+  const fallback=(group.variants.find(v=>!v.catalogOnly)||group.variants[0])?.id || null;
   if(fallback) state.catalogSelections[getCatalogSelectionKey(group)] = fallback;
   return fallback;
 }
@@ -359,12 +372,12 @@ function compareModuleVariants(a,b){
   return (a.width-b.width) || (a.depth-b.depth) || (a.height-b.height) || String(a.id).localeCompare(String(b.id), 'ru');
 }
 
-function getModuleOptionLabel(module){
+function getModuleOptionLabel(module,includeSide=true){
   const dims=[];
   if(module.width) dims.push(`Ш${module.width}`);
   if(module.depth) dims.push(`Г${moduleDepthMM(module)}`);
   if(module.height) dims.push(`В${module.height}`);
-  return dims.join(' × ') + ' мм';
+  return dims.join(' × ') + ' мм'+(module.cornerSide&&includeSide?' · '+module.cornerSideLabel:'')+(module.catalogOnly?' · уточнить':'');
 }
 
 function matchesCatalogGroup(group, query){
@@ -374,6 +387,7 @@ function matchesCatalogGroup(group, query){
     v.sku,
     v.id,
     v.family,
+    v.cornerSideLabel,
     String(v.width),
     String(v.depth),
     String(moduleDepthMM(v)),
@@ -888,6 +902,7 @@ function createWall(id, geom, pos, mat){
 /* ================= MODULES ================= */
 function addModule(moduleId){
   const m = getModule(moduleId);
+  if(!m||m.catalogOnly)return;
   if(m.isAppliance && !['north','east','south','west'].some(w=>fitsRoom(m,state.room,w))){showToast('Техника не помещается','Проверьте размеры помещения.');return;}
   if(m.category==='pantry' && m.height>state.room.height){
     showToast('Пенал выше помещения',`Высота пенала ${m.height} мм. Выберите меньший размер или увеличьте высоту помещения.`);
@@ -930,7 +945,7 @@ function addModule(moduleId){
       if(m.isAppliance&&!fitsRoom(m,state.room,candidateWall))continue;
       item.wallId=candidateWall;
       const halfWall=wallLength(candidateWall)/2;
-      const start=-halfWall+half,end=halfWall-half;
+      const start=isCorner(m)?cornerAnchor(m,candidateWall,state.room):-halfWall+half,end=isCorner(m)?start:halfWall-half;
       for(let c=start;c<=end+1e-9;c+=.01){
         item.coord=Math.min(c,end);
         if(!hasCollision(item.uid)){placed=true;break;}
@@ -978,6 +993,7 @@ function refreshDirectionArrow(){
 function buildModule(item,{preview=false}={}){
   const m=getModule(item.moduleId,item);
   if(m.isAppliance) return buildAppliance(item,m,preview);
+  if(isCorner(m))return buildCornerModule(item,m,preview);
   if(m.category==='pantry') return buildPantryModule(item,m,preview);
   if(m.wallMount==='wall') return buildUpperModule(item,m,preview);
   return buildLowerModule(item,m,preview);
@@ -994,7 +1010,87 @@ function commonModuleMaterials(materialId,preview=false){
   };
 }
 
+
+// A lower toe kick is a single board in the original recessed front plane.
+// Connect touching cabinets using the actual joint at the countertop depth,
+// not the room corner coordinate. In an L joint the return board butts into
+// the outer face of the main board; the latter ends at the return back face.
+function isLowerPlinth(m){return !!m&&!m.isAppliance&&m.category==='lower'&&m.wallMount==='floor'&&m.plinthHeight>0;}
+function plinthPlane(m){return (bodyWallGapMM(m)+m.depth)*MM-PLINTH_INSET;}
+function compatiblePlinths(a,am,b,bm){
+  return isLowerPlinth(am)&&isLowerPlinth(bm)&&am.plinthHeight===bm.plinthHeight&&
+    Math.abs((a.elevation||0)-(b.elevation||0))<1e-6;
+}
+function lowerCornerReturns(c,cm){
+  if(!isCorner(cm)||!isLowerPlinth(cm)||!cm.worktop)return [];
+  if(Math.abs(c.coord-cornerAnchor(cm,c.wallId,state.room))>PLINTH_JOIN_TOLERANCE)return [];
+  const ret=cornerReturn(cm,c.wallId,state.room);
+  return state.items.filter(o=>{
+    if(o.uid===c.uid||o.wallId!==ret.wallId)return false;
+    const om=getModule(o.moduleId,o);
+    if(!compatiblePlinths(c,cm,o,om)||isCorner(om)||!om.worktop)return false;
+    const near=o.coord+ret.endSign*om.width*MM/2;
+    const expected=ret.end-ret.endSign*WORKTOP_DEPTH;
+    return Math.abs(near-expected)<=PLINTH_JOIN_TOLERANCE;
+  }).map(o=>({item:o,module:getModule(o.moduleId,o),ret}));
+}
+function getLowerPlinthSpan(item,m){
+  const W=m.width*MM, left=item.coord-W/2,right=item.coord+W/2;
+  let lo=left+.015,hi=right-.015;
+  const localSign=(item.wallId==='south'||item.wallId==='west')?-1:1;
+  // Flush butt joints between straight neighbours (including a corner's open end).
+  for(const other of state.items){
+    if(other.uid===item.uid||other.wallId!==item.wallId)continue;
+    const om=getModule(other.moduleId,other);
+    if(!compatiblePlinths(item,m,other,om)||Math.abs(plinthPlane(m)-plinthPlane(om))>1e-6)continue;
+    const ol=other.coord-om.width*MM/2,orr=other.coord+om.width*MM/2;
+    if(Math.abs(orr-left)<=PLINTH_JOIN_TOLERANCE)lo=(orr+left)/2;
+    if(Math.abs(ol-right)<=PLINTH_JOIN_TOLERANCE)hi=(ol+right)/2;
+  }
+  for(const c of state.items){
+    const cm=getModule(c.moduleId,c);
+    if(!isCorner(cm))continue;
+    for(const {item:o,module:om,ret} of lowerCornerReturns(c,cm)){
+      if(item.uid===c.uid){
+        // Stop at the rear edge of the perpendicular board. Both boards then
+        // meet in a full-thickness butt joint without coplanar overlap.
+        const sign=(cm.cornerSide==='right'?1:-1)*localSign;
+        const end=sign*(wallLength(c.wallId)/2-(plinthPlane(om)-PLINTH_THICKNESS/2));
+        if(sign>0)hi=end;else lo=end;
+      }else if(item.uid===o.uid){
+        const end=ret.end-ret.endSign*(plinthPlane(cm)+PLINTH_THICKNESS/2);
+        if(ret.endSign<0)lo=end;else hi=end;
+      }
+    }
+  }
+  return {width:Math.max(.001,hi-lo),offsetX:localSign*((hi+lo)/2-item.coord)};
+}
+function addLowerPlinth(g,item,m,mat,preview){
+  const span=preview?{width:m.width*MM-.03,offsetX:0}:getLowerPlinthSpan(item,m);
+  const h=m.plinthHeight*MM;
+  return addBox(g,span.width,h,PLINTH_THICKNESS,span.offsetX,h/2,plinthPlane(m),mat,'plinth');
+}
+// Refresh both sides while dragging, not just the cabinet being dragged.
+function refreshLowerPlinths(){
+  if(!modulesGroup)return;
+  for(const item of state.items){
+    const m=getModule(item.moduleId,item);
+    if(!isLowerPlinth(m))continue;
+    const mesh=getModuleObject(item.uid)?.children.find(o=>o.userData.part==='plinth');
+    if(!mesh)continue;
+    const span=getLowerPlinthSpan(item,m),dims=mesh.geometry.parameters;
+    if(Math.abs(dims.width-span.width)>1e-8){
+      const old=mesh.geometry;
+      mesh.geometry=new THREE.BoxGeometry(span.width,dims.height,dims.depth);
+      old.dispose();
+    }
+    mesh.position.x=span.offsetX;
+    mesh.updateMatrixWorld(true);
+  }
+}
+
 function getLowerWorktopSpan(item,m){
+  if(isCorner(m))return cornerTopSpan(m);
   // Keep the small 9 mm side overhang only on exposed cabinet ends.
   // When another floor module touches this module, both worktops stop exactly
   // at the joint instead of overlapping in the same plane (z-fighting).
@@ -1020,6 +1116,7 @@ function getLowerWorktopSpan(item,m){
     if(Math.abs(oLeft-rightEdge)<=tolerance) rightBlocked=true;
   });
 
+  ({leftSpace,rightSpace}=limitPerpendicularOverhang(item,m,state.items,state.room,getModule,leftSpace,rightSpace,WORKTOP_DEPTH));
   // Limit the overhang to the actual free space before the perpendicular wall.
   const wallHalf=wallLength(item.wallId)/2;
   const leftExt=leftBlocked?0:Math.min(leftSpace,Math.max(0,leftEdge+wallHalf));
@@ -1203,6 +1300,54 @@ function buildAppliance(item,m,preview=false){
   tagModuleMeshes(g,item.uid);return g;
 }
 
+// Straight blind-corner cabinet: full-width carcass, one visible door, fixed
+// blind zone on the return-wall side. Mirrors the same mesh for left/right.
+function buildCornerModule(item,m,preview=false){
+  const g=new THREE.Group();g.userData.itemId=item.uid;g.userData.moduleId=m.id;
+  const W=m.width*MM,D=m.depth*MM,H=m.height*MM,lower=m.wallMount==='floor',plinth=m.plinthHeight*MM,bodyH=H-plinth,b=.016;
+  const mat=commonModuleMaterials(item.materialId,preview),z=bodyWallGapMM(m)*MM,front=installedFrontMM(m)*MM;
+  const sign=m.cornerSide==='right'?1:-1,doorW=m.cornerFacadeWidth*MM,blindW=W-doorW;
+  const doorX=-sign*blindW/2,blindX=sign*doorW/2;
+  addBox(g,b,bodyH,D,-W/2+b/2,plinth+bodyH/2,z+D/2,mat.body,'carcass');
+  addBox(g,b,bodyH,D,W/2-b/2,plinth+bodyH/2,z+D/2,mat.body,'carcass');
+  addBox(g,W-2*b,b,D,0,plinth+b/2,z+D/2,mat.body,'carcass');
+  if(!lower)addBox(g,W-2*b,b,D,0,H-b/2,z+D/2,mat.body,'carcass');
+  // The blind portion is not a second door. Keep it fixed when fronts are hidden.
+  // The door stays on the accessible end. Only the exposed margin of the
+  // blind zone is a fixed decorative filler, never an additional door.
+  const cornerGap=(m.cornerEndGap||0)*MM;
+  const exposed=Math.max(0,Math.min(blindW,blindW+cornerGap-front));
+  const hidden=blindW-exposed;
+  if(hidden>.0001)addBox(g,hidden,bodyH-.008,b,sign*(W/2-hidden/2),plinth+bodyH/2,facadeCenterMM(m)*MM,mat.body,'carcass');
+  if(exposed>.0001){
+    const fillerMat=preview?new THREE.MeshStandardMaterial({color:0xc82026,roughness:.68}):createFacadeMaterial(item.materialId);
+    const filler=addBox(g,exposed,bodyH-.008,FACADE_THICKNESS,sign*(W/2-blindW+exposed/2),plinth+bodyH/2,facadeCenterMM(m)*MM,fillerMat,'facade');
+    filler.userData.part='corner-filler';
+  }
+  // Close the recess between the front plane and the 600 mm worktop joint.
+  // This is a fixed return trim, not a door, and stays inside the worktop.
+  const returnLength=m.worktop?Math.max(0,WORKTOP_DEPTH-front):0;
+  if(returnLength>.0001){
+    const returnMat=preview?new THREE.MeshStandardMaterial({color:0xc82026,roughness:.68}):createFacadeMaterial(item.materialId);
+    const trim=addBox(g,returnLength,bodyH-.008,FACADE_THICKNESS,0,plinth+bodyH/2,0,returnMat,'facade');
+    trim.rotation.y=-sign*Math.PI/2;
+    trim.position.set(sign*(W/2+cornerGap-front+FACADE_THICKNESS/2),plinth+bodyH/2,front+returnLength/2);
+    trim.userData.part='corner-filler';
+  }
+  if(lower)addLowerPlinth(g,item,m,mat.plinth,preview);
+  const shelfCount=m.shelves||0;
+  for(let i=1;i<=shelfCount;i++)addBox(g,W-2*b,b,D-.025,0,plinth+(bodyH-(m.combinedAntresol ? .36 : 0))*i/(shelfCount+1),z+(D-.025)/2,mat.inside,'shelf');
+  // Combined 900 mm units: provisional 360 mm top compartment, pending detail drawing.
+  const pieces=m.combinedAntresol?[{h:H-.36-.008,y:(H-.36)/2},{h:.36-.008,y:H-.18}]:[{h:m.facadeHeight*MM,y:plinth+bodyH/2}];
+  for(const piece of pieces){const f=addBox(g,doorW-.006,piece.h,FACADE_THICKNESS,doorX,piece.y,facadeCenterMM(m)*MM,mat.facade,'facade');f.userData.isFacade=true;}
+  if(m.combinedAntresol)addBox(g,W-2*b,b,D-.025,0,H-.36,z+(D-.025)/2,mat.inside,'shelf');
+  if(lower&&m.handleType==='standard')addBox(g,Math.min(.32,doorW*.48),.018,.024,doorX,H-.055,front+.0085,mat.handle,'handle');
+  if(lower&&m.handleType==='gola')addBox(g,doorW-.008,.025,.012,doorX,H-.05,front-.01,mat.handle,'handle');
+  if(lower&&m.handleType==='integrated')addBox(g,doorW-.008,.012,.008,doorX,H-.035,front-.004,mat.handle,'handle');
+  if(m.worktop){const span=cornerTopSpan(m);addBox(g,span.width,COUNTERTOP_THICKNESS*MM,WORKTOP_DEPTH,span.offsetX,H+COUNTERTOP_THICKNESS*MM/2,WORKTOP_DEPTH/2,mat.top,'worktop');}
+  if(!preview)applyWallTransform(g,item);tagModuleMeshes(g,item.uid);return g;
+}
+
 function buildLowerModule(item,m,preview=false){
   const g=new THREE.Group();g.userData.itemId=item.uid;g.userData.moduleId=m.id;
   const W=m.width*MM,D=m.depth*MM,carc=m.carcassHeight*MM,plinth=m.plinthHeight*MM,board=.016;
@@ -1214,7 +1359,7 @@ function buildLowerModule(item,m,preview=false){
   addBox(g,board,carc,D, W/2-board/2,y0+carc/2,bodyOffsetZ + D/2,mat.body,'carcass');
   addBox(g,W-2*board,board,D,0,y0+board/2,bodyOffsetZ + D/2,mat.body,'carcass');
   addBox(g,W-2*board,board,D-.025,0,y0+carc*.52,bodyOffsetZ + (D-.025)/2,mat.inside,'shelf');
-  addBox(g,W-.03,plinth-.018,.018,0,plinth/2-.006,bodyOffsetZ + D-.015,mat.plinth,'plinth');
+  addLowerPlinth(g,item,m,mat.plinth,preview);
   const fh=m.facadeHeight*MM;
   const facade=addBox(g,W-.006,fh,FACADE_THICKNESS,0,y0+fh/2-.003,facadeCenterMM(m)*MM,mat.facade,'facade');facade.userData.isFacade=true;
   addBox(g,Math.min(.32,W*.48),.018,.024,0,y0+fh-.055,front+.0085,mat.handle,'handle');
@@ -1330,7 +1475,7 @@ function buildFrontDirectionArrow(item,m){
   // от фасада наружу. Для настенных модулей опускаем её на 35 мм ниже нижней
   // кромки — визуально она отделена от корпуса и не сливается с фасадом.
   arrow.rotation.x=Math.PI/2;
-  arrow.position.set(0, m.wallMount==='wall' ? -.035 : .012, depth+.11);
+  arrow.position.set(isCorner(m)?(m.cornerSide==='right'?-1:1)*(m.width-m.cornerFacadeWidth)*MM/2:0, m.wallMount==='wall' ? -.035 : .012, depth+.11);
   arrow.castShadow=false;
   arrow.receiveShadow=false;
   arrow.renderOrder=20;
@@ -1660,6 +1805,7 @@ function onPointerMove(e){
   clampItemToWall(item);
   const obj=getModuleObject(item.uid);applyWallTransform(obj,item);obj.updateMatrixWorld(true);
   refreshWorktopSpans();
+  refreshLowerPlinths();
   refreshBacksplash();
   if(directionArrowsGroup && state.selectedId===item.uid && directionArrowsGroup.children[0]){
     applyWallTransform(directionArrowsGroup.children[0],item);
@@ -1750,6 +1896,7 @@ function floorWallForPoint(p,currentWallId,grabDepth=0){
 }
 
 function snapCoord(item,m){
+  if(isCorner(m))return cornerAnchor(m,item.wallId,state.room);
   const half=placementWidthMM(m)*MM/2,threshold=.13;
   const limit=Math.max(0,wallLength(item.wallId)/2-half);
   const raw=item.coord;
@@ -1757,8 +1904,24 @@ function snapCoord(item,m){
   const candidates=[];
   const y0=item.elevation||0,y1=y0+m.height;
   for(const o of state.items){
-    if(o.uid===item.uid||o.wallId!==item.wallId)continue;
+    if(o.uid===item.uid)continue;
     const om=getModule(o.moduleId,o);
+    if(o.wallId!==item.wallId){
+      // A perpendicular corner cabinet provides an exact stop at its front
+      // (600 mm for a lower countertop, 320 mm for the upper cabinet).
+      if(!isCorner(om)||om.wallMount!==m.wallMount)continue;
+      const horizontal=item.wallId==='north'||item.wallId==='south';
+      if(horizontal===(o.wallId==='north'||o.wallId==='south'))continue;
+      const along=horizontal?'x':'z',across=horizontal?'z':'x';
+      const own=logicalCollisionBoxes(item);
+      for(const b of logicalCollisionBoxes(o)){
+        if(!own.some(a=>Math.min(a.max[across],b.max[across])-Math.max(a.min[across],b.min[across])>0&&Math.min(a.max.y,b.max.y)-Math.max(a.min.y,b.min.y)>0))continue;
+        for(const t of [b.min[along]-.00005-half,b.max[along]+.00005+half]){
+          if(t>=-limit-1e-8&&t<=limit+1e-8&&Math.abs(raw-t)<=threshold+1e-8)candidates.push({t:clamp(t,-limit,limit),distance:Math.abs(raw-t)});
+        }
+      }
+      continue;
+    }
     // Floor and hanging rows must not pull each other sideways. Separate
     // hanging rows at different elevations must not compete either.
     if(!om||om.wallMount!==m.wallMount)continue;
@@ -1804,7 +1967,7 @@ function getElevationBounds(m){
 function clampItemToWall(item){
   const m=getModule(item.moduleId,item),half=placementWidthMM(m)*MM/2;
   const len=(item.wallId==='north'||item.wallId==='south')?state.room.width*MM:state.room.depth*MM;
-  item.coord=half>len/2?0:clamp(item.coord,-len/2+half,len/2-half);
+  item.coord=isCorner(m)?cornerAnchor(m,item.wallId,state.room):half>len/2?0:clamp(item.coord,-len/2+half,len/2-half);
   if(m.wallMount==='wall'){
     const {min,max}=getElevationBounds(m);
     item.elevation=Math.round(clamp(item.elevation ?? m.defaultElevation ?? DEFAULT_UPPER_ELEVATION,min,max));
@@ -1812,10 +1975,10 @@ function clampItemToWall(item){
 }
 
 function validateRoomAppliances(previousRoom,previousPositions){
-  if(!state.items.some(i=>getModule(i.moduleId,i).isAppliance&&hasCollision(i.uid)))return true;
+  if(!state.items.some(i=>(getModule(i.moduleId,i).isAppliance||isCorner(getModule(i.moduleId,i)))&&hasCollision(i.uid)))return true;
   state.room=previousRoom;
   state.items.forEach((i,n)=>Object.assign(i,previousPositions[n]));
-  syncRoomFields();showToast('Размеры помещения не изменены','Освободите место для техники с учётом её монтажных зазоров.');return false;
+  syncRoomFields();showToast('Размеры помещения не изменены','Освободите место для техники или стыковочных модулей.');return false;
 }
 function hasCollision(uid){
   const item=findItem(uid);if(!item)return false;
@@ -2266,7 +2429,7 @@ function restoreLocal(){
     if(FACADE_MATERIALS.some(m=>m.id===data.materialId))state.materialId=data.materialId;
     if(AVAILABLE_COUNTERTOPS.some(m=>m.id===data.countertopMaterialId))state.countertopMaterialId=data.countertopMaterialId;
     if(Array.isArray(data.items)){
-      state.items=data.items.filter(i=>getModule(i.moduleId,i)).map(i=>{
+      state.items=data.items.filter(i=>getModule(i.moduleId,i)&&!getModule(i.moduleId,i).catalogOnly).map(i=>{
         const m=getModule(i.moduleId,i);
         const materialId=FACADE_MATERIALS.some(mat=>mat.id===i.materialId) ? i.materialId : (data.materialId || FACADE_MATERIALS[0].id);
         return {...i,...(m.isAppliance?{appliance:normalizeAppliance(m,i.appliance)}:{}),materialId,elevation:m.wallMount==='wall'?(i.elevation ?? m.defaultElevation ?? DEFAULT_UPPER_ELEVATION):0};
