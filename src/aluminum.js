@@ -24,3 +24,18 @@ export function aluminumFaceScale(face,w,h,d){
   const u=face<2?d:w,v=face===2||face===3?d:h;
   return [u/ALUMINUM_TILE.widthM,v/ALUMINUM_TILE.heightM];
 }
+
+// Horizontal brushing for worktops and wall panels; preserve the facade UVs.
+export function applyBrushedAluminumUV(geometry,w,h,d,horizontal=false){
+  const uv=geometry.attributes.uv,index=geometry.index;
+  for(const group of geometry.groups){
+    const [sx,sy]=aluminumFaceScale(group.materialIndex,w,h,d);
+    const vertices=new Set();
+    for(let i=group.start;i<group.start+group.count;i++)vertices.add(index.getX(i));
+    for(const i of vertices){const u=uv.getX(i),v=uv.getY(i);
+      if(horizontal)uv.setXY(i,v*sy*ALUMINUM_TILE.heightM/ALUMINUM_TILE.widthM,u*sx*ALUMINUM_TILE.widthM/ALUMINUM_TILE.heightM);
+      else uv.setXY(i,u*sx,v*sy);
+    }
+  }
+  uv.needsUpdate=true;
+}

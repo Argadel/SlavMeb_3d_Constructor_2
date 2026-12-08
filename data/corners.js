@@ -1,4 +1,3 @@
-// Imported from the supplied production price list. Pending entries are preview-only.
 export const CORNER_MODULES = [
   {
     "id": "1.1.43",
@@ -24,8 +23,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 45: стыковочный право под мойку\nстолешница 950\nфасад 350 - сушка сверху 600",
-    "worktopLength": 950
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 45: НМСП_900; размеры 900×500×820; стыковочный право под мойку\nстолешница 950\nфасад 350 - сушка сверху 600",
+    "worktopLength": 950,
+    "article": "1.1.43",
+    "sourceSheet": 1,
+    "sourceRow": 45,
+    "sourceDimensions": [
+      900,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный право под мойку\nстолешница 950\nфасад 350 - сушка сверху 600",
+    "sourceFacadeHeights": "ф. 713"
   },
   {
     "id": "1.1.44",
@@ -51,8 +62,19 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 46: столешница 1050\nфасад 450 - сверху базу 700",
-    "worktopLength": 1050
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 46: НМСП_1000; размеры 1000×500×820; столешница 1050\nфасад 450 - сверху базу 700",
+    "worktopLength": 1050,
+    "article": "1.1.44",
+    "sourceSheet": 1,
+    "sourceRow": 46,
+    "sourceDimensions": [
+      1000,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "столешница 1050\nфасад 450 - сверху базу 700"
   },
   {
     "id": "1.1.45",
@@ -78,8 +100,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 47: стыковочный лево под мойку\nстолешница 950\nфасад 350 - сверху базу 600",
-    "worktopLength": 950
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 47: НМСЛ_900; размеры 900×500×820; стыковочный лево под мойку\nстолешница 950\nфасад 350 - сверху базу 600",
+    "worktopLength": 950,
+    "article": "1.1.45",
+    "sourceSheet": 1,
+    "sourceRow": 47,
+    "sourceDimensions": [
+      900,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный лево под мойку\nстолешница 950\nфасад 350 - сверху базу 600",
+    "sourceFacadeHeights": "ф. 713"
   },
   {
     "id": "1.1.46",
@@ -105,8 +139,19 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 48: столешница 1050\nфасад 450 - сверху базу 700",
-    "worktopLength": 1050
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 48: НМСЛ_1000; размеры 1000×500×820; столешница 1050\nфасад 450 - сверху базу 700",
+    "worktopLength": 1050,
+    "article": "1.1.46",
+    "sourceSheet": 1,
+    "sourceRow": 48,
+    "sourceDimensions": [
+      1000,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "столешница 1050\nфасад 450 - сверху базу 700"
   },
   {
     "id": "1.1.47",
@@ -132,8 +177,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 49: стыковочный правый с полкой\nстолешница 950\nфасад 350 -  сверху базу 600",
-    "worktopLength": 950
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 49: НМСПП_900; размеры 900×500×820; стыковочный правый с полкой\nстолешница 950\nфасад 350 -  сверху базу 600",
+    "worktopLength": 950,
+    "article": "1.1.47",
+    "sourceSheet": 1,
+    "sourceRow": 49,
+    "sourceDimensions": [
+      900,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный правый с полкой\nстолешница 950\nфасад 350 -  сверху базу 600",
+    "sourceFacadeHeights": "ф. 713"
   },
   {
     "id": "1.1.48",
@@ -159,8 +216,19 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 50: столешница 1050\nфасад 450 - сверху базу 700",
-    "worktopLength": 1050
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 50: НМСПП_1000; размеры 1000×500×820; столешница 1050\nфасад 450 - сверху базу 700",
+    "worktopLength": 1050,
+    "article": "1.1.48",
+    "sourceSheet": 1,
+    "sourceRow": 50,
+    "sourceDimensions": [
+      1000,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "столешница 1050\nфасад 450 - сверху базу 700"
   },
   {
     "id": "1.1.49",
@@ -186,8 +254,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 51: стыковочный левый с полкой\nстолешница 950\nфасад 350  - сверху базу 600",
-    "worktopLength": 950
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 51: НМСЛП_900; размеры 900×500×820; стыковочный левый с полкой\nстолешница 950\nфасад 350  - сверху базу 600",
+    "worktopLength": 950,
+    "article": "1.1.49",
+    "sourceSheet": 1,
+    "sourceRow": 51,
+    "sourceDimensions": [
+      900,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный левый с полкой\nстолешница 950\nфасад 350  - сверху базу 600",
+    "sourceFacadeHeights": "ф. 713"
   },
   {
     "id": "1.1.50",
@@ -213,8 +293,19 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 52: столешница 1050\nфасад 450 - сверху базу 700",
-    "worktopLength": 1050
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 52: НМСЛП_1000; размеры 1000×500×820; столешница 1050\nфасад 450 - сверху базу 700",
+    "worktopLength": 1050,
+    "article": "1.1.50",
+    "sourceSheet": 1,
+    "sourceRow": 52,
+    "sourceDimensions": [
+      1000,
+      500,
+      820
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "столешница 1050\nфасад 450 - сверху базу 700"
   },
   {
     "id": "pending-corner-1-83",
@@ -228,7 +319,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3080,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -239,9 +330,22 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 83: (нижний модуль стыковочный/право)",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 83: НМСП_G_700; размеры 700×500×878; (нижний модуль стыковочный/право)",
+    "article": "ВР-01-083",
+    "worktopLength": 750,
+    "sourceSheet": 1,
+    "sourceRow": 83,
+    "sourceDimensions": [
+      700,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм.",
+    "sourceRemark": "(нижний модуль стыковочный/право)",
+    "sourceFacadeHeights": "ф.744"
   },
   {
     "id": "pending-corner-1-84",
@@ -255,7 +359,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3330,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -266,9 +370,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 84: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 84: НМСП_G_800; размеры 800×500×878; ",
+    "article": "ВР-01-084",
+    "worktopLength": 850,
+    "sourceSheet": 1,
+    "sourceRow": 84,
+    "sourceDimensions": [
+      800,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-85",
@@ -282,7 +397,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3570,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -293,9 +408,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 85: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 85: НМСП_G_900; размеры 900×500×878; ",
+    "article": "ВР-01-085",
+    "worktopLength": 950,
+    "sourceSheet": 1,
+    "sourceRow": 85,
+    "sourceDimensions": [
+      900,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-86",
@@ -309,7 +435,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3820,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -320,9 +446,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 86: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 86: НМСП_G_1000; размеры 1000×500×878; ",
+    "article": "ВР-01-086",
+    "worktopLength": 1050,
+    "sourceSheet": 1,
+    "sourceRow": 86,
+    "sourceDimensions": [
+      1000,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-87",
@@ -336,7 +473,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3080,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -347,9 +484,22 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 87: (нижний модуль стыковочный/лево)",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 87: НМСЛ_G_700; размеры 700×500×878; (нижний модуль стыковочный/лево)",
+    "article": "ВР-01-087",
+    "worktopLength": 750,
+    "sourceSheet": 1,
+    "sourceRow": 87,
+    "sourceDimensions": [
+      700,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм.",
+    "sourceRemark": "(нижний модуль стыковочный/лево)",
+    "sourceFacadeHeights": "ф.744"
   },
   {
     "id": "pending-corner-1-88",
@@ -363,7 +513,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3330,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -374,9 +524,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 88: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 88: НМСЛ_G_800; размеры 800×500×878; ",
+    "article": "ВР-01-088",
+    "worktopLength": 850,
+    "sourceSheet": 1,
+    "sourceRow": 88,
+    "sourceDimensions": [
+      800,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-89",
@@ -390,7 +551,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3570,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -401,9 +562,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 89: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 89: НМСЛ_G_900; размеры 900×500×878; ",
+    "article": "ВР-01-089",
+    "worktopLength": 950,
+    "sourceSheet": 1,
+    "sourceRow": 89,
+    "sourceDimensions": [
+      900,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-90",
@@ -411,26 +583,37 @@ export const CORNER_MODULES = [
     "name": "Стыковочный с профилем Gola",
     "category": "lower",
     "family": "corner-lower-base-gola",
-    "width": 600,
+    "width": 1000,
     "depth": 500,
     "height": 878,
     "carcassHeight": 778,
     "plinthHeight": 100,
     "facadeHeight": 744,
-    "price": null,
+    "price": 3820,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
     "worktop": true,
     "cornerSide": "left",
     "cornerSideLabel": "левый",
-    "cornerFacadeWidth": 100,
+    "cornerFacadeWidth": 450,
     "cornerEndGap": 50,
     "handleType": "gola",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 90: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется. Название: 1000 мм, габариты в прайсе: 600 мм. Требуется уточнение."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 90: НМСЛ_G_1000; размеры 600×500×878; ",
+    "article": "ВР-01-090",
+    "worktopLength": 1050,
+    "sourceSheet": 1,
+    "sourceRow": 90,
+    "sourceDimensions": [
+      600,
+      500,
+      878
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Название: 1000 мм, графа размеров: 600 мм. Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-128",
@@ -444,7 +627,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3030,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -455,9 +638,21 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 128: (нижний модуль стыковочный/право)",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 128: НМСП_И_700; размеры 700×565×820; (нижний модуль стыковочный/право)",
+    "article": "ВР-01-128",
+    "worktopLength": 750,
+    "sourceSheet": 1,
+    "sourceRow": 128,
+    "sourceDimensions": [
+      700,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм.",
+    "sourceRemark": "(нижний модуль стыковочный/право)"
   },
   {
     "id": "pending-corner-1-129",
@@ -471,7 +666,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3270,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -482,9 +677,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 129: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 129: НМСП_И_800; размеры 800×565×820; ",
+    "article": "ВР-01-129",
+    "worktopLength": 850,
+    "sourceSheet": 1,
+    "sourceRow": 129,
+    "sourceDimensions": [
+      800,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-130",
@@ -498,7 +704,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3510,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -509,9 +715,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 130: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 130: НМСП_И_900; размеры 900×565×820; ",
+    "article": "ВР-01-130",
+    "worktopLength": 950,
+    "sourceSheet": 1,
+    "sourceRow": 130,
+    "sourceDimensions": [
+      900,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-131",
@@ -525,7 +742,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3750,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -536,9 +753,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 131: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 131: НМСП_И_1000; размеры 1000×565×820; ",
+    "article": "ВР-01-131",
+    "worktopLength": 1050,
+    "sourceSheet": 1,
+    "sourceRow": 131,
+    "sourceDimensions": [
+      1000,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-132",
@@ -552,7 +780,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3030,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -563,9 +791,21 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 132: (нижний модуль стыковочный/лево)",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 132: НМСЛ_И_700; размеры 700×565×820; (нижний модуль стыковочный/лево)",
+    "article": "ВР-01-132",
+    "worktopLength": 750,
+    "sourceSheet": 1,
+    "sourceRow": 132,
+    "sourceDimensions": [
+      700,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм.",
+    "sourceRemark": "(нижний модуль стыковочный/лево)"
   },
   {
     "id": "pending-corner-1-133",
@@ -579,7 +819,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3270,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -590,9 +830,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 133: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 133: НМСЛ_И_800; размеры 800×565×820; ",
+    "article": "ВР-01-133",
+    "worktopLength": 850,
+    "sourceSheet": 1,
+    "sourceRow": 133,
+    "sourceDimensions": [
+      800,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-134",
@@ -606,7 +857,7 @@ export const CORNER_MODULES = [
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3510,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
@@ -617,9 +868,20 @@ export const CORNER_MODULES = [
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 134: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 134: НМСЛ_И_900; размеры 900×565×820; ",
+    "article": "ВР-01-134",
+    "worktopLength": 950,
+    "sourceSheet": 1,
+    "sourceRow": 134,
+    "sourceDimensions": [
+      900,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "pending-corner-1-135",
@@ -627,26 +889,37 @@ export const CORNER_MODULES = [
     "name": "Стыковочный с интегрированной ручкой",
     "category": "lower",
     "family": "corner-lower-base-integrated",
-    "width": 600,
+    "width": 1000,
     "depth": 565,
     "height": 820,
     "carcassHeight": 720,
     "plinthHeight": 100,
     "facadeHeight": 713,
-    "price": null,
+    "price": 3750,
     "doors": 1,
     "shelves": 0,
     "wallMount": "floor",
     "worktop": true,
     "cornerSide": "left",
     "cornerSideLabel": "левый",
-    "cornerFacadeWidth": 100,
+    "cornerFacadeWidth": 450,
     "cornerEndGap": 50,
     "handleType": "integrated",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 1, строка 135: ",
-    "pendingReason": "В прайсе нет артикула и цены; конструкция уточняется. Название: 1000 мм, габариты в прайсе: 600 мм. Требуется уточнение."
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 1, строка 135: НМСЛ_И_1000; размеры 600×565×820; ",
+    "article": "ВР-01-135",
+    "worktopLength": 1050,
+    "sourceSheet": 1,
+    "sourceRow": 135,
+    "sourceDimensions": [
+      600,
+      565,
+      820
+    ],
+    "priceEstimated": true,
+    "articleEstimated": true,
+    "reviewNote": "Название: 1000 мм, графа размеров: 600 мм. Временная цена и артикул (отсутствуют в прайсе). Ширина углового фасада и столешницы рассчитана по аналогии: ширина корпуса − 550 / + 50 мм."
   },
   {
     "id": "2.1.27",
@@ -672,9 +945,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 29: стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 29: ВМСП_600; размеры 600×300×720; стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.1.27",
+    "sourceSheet": 2,
+    "sourceRow": 29,
+    "sourceDimensions": [
+      600,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный правый, 1 полка\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.1.28",
@@ -700,9 +984,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 30: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 30: ВМСП_900; размеры 900×300×720; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.1.28",
+    "sourceSheet": 2,
+    "sourceRow": 30,
+    "sourceDimensions": [
+      900,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.1.29",
@@ -728,9 +1023,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 31: стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 31: ВМСЛ_600; размеры 600×300×720; стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.1.29",
+    "sourceSheet": 2,
+    "sourceRow": 31,
+    "sourceDimensions": [
+      600,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.1.30",
@@ -756,9 +1062,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 32: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 32: ВМСЛ_900; размеры 900×300×720; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.1.30",
+    "sourceSheet": 2,
+    "sourceRow": 32,
+    "sourceDimensions": [
+      900,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.2.28",
@@ -784,9 +1101,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 65: стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 65: ВМСП_И_600; размеры 600×300×720; стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.2.28",
+    "sourceSheet": 2,
+    "sourceRow": 65,
+    "sourceDimensions": [
+      600,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный правый, 1 полка\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.2.29",
@@ -812,9 +1140,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 66: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 66: ВМСП_И_900; размеры 900×300×720; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.2.29",
+    "sourceSheet": 2,
+    "sourceRow": 66,
+    "sourceDimensions": [
+      900,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.2.30",
@@ -840,9 +1179,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 67: стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 67: ВМСЛ_И_600; размеры 600×300×720; стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.2.30",
+    "sourceSheet": 2,
+    "sourceRow": 67,
+    "sourceDimensions": [
+      600,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.2.31",
@@ -868,9 +1218,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 2, строка 68: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 2, строка 68: ВМСЛ_И_900; размеры 900×300×720; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.2.31",
+    "sourceSheet": 2,
+    "sourceRow": 68,
+    "sourceDimensions": [
+      900,
+      300,
+      720
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.3.19",
@@ -896,9 +1257,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 21: стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 21: 9ВМСП_600; размеры 600×300×900; стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.3.19",
+    "sourceSheet": 3,
+    "sourceRow": 21,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный правый, 1 полка\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.3.20",
@@ -924,9 +1296,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 22: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 22: 9ВМСП_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.3.20",
+    "sourceSheet": 3,
+    "sourceRow": 22,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.3.21",
@@ -952,9 +1335,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 23: стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 23: 9ВМСЛ_600; размеры 600×300×900; стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.3.21",
+    "sourceSheet": 3,
+    "sourceRow": 23,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.3.22",
@@ -980,9 +1374,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 24: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 24: 9ВМСЛ_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.3.22",
+    "sourceSheet": 3,
+    "sourceRow": 24,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.4.19",
@@ -1008,9 +1413,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 46: стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 46: 9ВМСП_И_600; размеры 600×300×900; стыковочный правый, 1 полка\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.4.19",
+    "sourceSheet": 3,
+    "sourceRow": 46,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный правый, 1 полка\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.4.20",
@@ -1036,9 +1452,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 47: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 47: 9ВМСП_И_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.4.20",
+    "sourceSheet": 3,
+    "sourceRow": 47,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.4.21",
@@ -1064,9 +1491,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 48: стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 48: 9ВМСЛ_И_600; размеры 600×300×900; стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.4.21",
+    "sourceSheet": 3,
+    "sourceRow": 48,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочный левый, 1 полка\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.4.22",
@@ -1092,9 +1530,20 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 49: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 49: 9ВМСЛ_И_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.4.22",
+    "sourceSheet": 3,
+    "sourceRow": 49,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.5.14",
@@ -1120,9 +1569,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 64: (верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 64: ВМаСП_600; размеры 600×300×900; (верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.5.14",
+    "sourceSheet": 3,
+    "sourceRow": 64,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "(верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.5.15",
@@ -1148,9 +1609,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 65: фасады 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 65: ВМаСП_900; размеры 900×300×900; фасады 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.5.15",
+    "sourceSheet": 3,
+    "sourceRow": 65,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "фасады 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.5.16",
@@ -1176,9 +1649,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 66: (верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 66: ВМаСЛ_600; размеры 600×300×900; (верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.5.16",
+    "sourceSheet": 3,
+    "sourceRow": 66,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "(верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.5.17",
@@ -1204,9 +1689,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 67: фасады 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 67: ВМаСЛ_900; размеры 900×300×900; фасады 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.5.17",
+    "sourceSheet": 3,
+    "sourceRow": 67,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "фасады 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.6.14",
@@ -1232,9 +1729,21 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 82: (верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 82: ВМаСП_И_600; размеры 600×300×900; (верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.6.14",
+    "sourceSheet": 3,
+    "sourceRow": 82,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "(верхний модуль стыковочный, право)\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.6.15",
@@ -1260,9 +1769,21 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 83: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 83: ВМаСП_И_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.6.15",
+    "sourceSheet": 3,
+    "sourceRow": 83,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.6.16",
@@ -1288,9 +1809,21 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 84: (верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 84: ВМаСЛ_И_600; размеры 600×300×900; (верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.6.16",
+    "sourceSheet": 3,
+    "sourceRow": 84,
+    "sourceDimensions": [
+      600,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "(верхний модуль стыковочный, лево)\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.6.17",
@@ -1316,9 +1849,21 @@ export const CORNER_MODULES = [
     "handleType": "integrated",
     "combinedAntresol": true,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 3, строка 85: фасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 3, строка 85: ВМаСЛ_И_900; размеры 900×300×900; фасад 550, внизу база 300 - будет 0",
     "defaultElevation": 1450,
-    "minElevation": 900
+    "minElevation": 900,
+    "article": "2.6.17",
+    "sourceSheet": 3,
+    "sourceRow": 85,
+    "sourceDimensions": [
+      900,
+      300,
+      900
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Высота верхней секции 360 мм предварительная.",
+    "sourceRemark": "фасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.7.9",
@@ -1344,10 +1889,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 4, строка 11: стыковочная правая, боковое открытие\n\nфасад 250, относительно низа 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 4, строка 11: ВМГС1_600; размеры 600×300×360; стыковочная правая, боковое открытие\n\nфасад 250, относительно низа 0",
     "defaultElevation": 2170,
     "minElevation": 1450,
-    "opening": "side"
+    "opening": "side",
+    "article": "2.7.9",
+    "sourceSheet": 4,
+    "sourceRow": 11,
+    "sourceDimensions": [
+      600,
+      300,
+      360
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "стыковочная правая, боковое открытие\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.7.10",
@@ -1373,10 +1929,21 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 4, строка 12: открытие вверх\nфасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 4, строка 12: ВМГС1_900; размеры 900×300×360; открытие вверх\nфасад 550, внизу база 300 - будет 0",
     "defaultElevation": 2170,
     "minElevation": 1450,
-    "opening": "up"
+    "opening": "up",
+    "article": "2.7.10",
+    "sourceSheet": 4,
+    "sourceRow": 12,
+    "sourceDimensions": [
+      900,
+      300,
+      360
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "открытие вверх\nфасад 550, внизу база 300 - будет 0"
   },
   {
     "id": "2.7.11",
@@ -1401,12 +1968,23 @@ export const CORNER_MODULES = [
     "cornerEndGap": 0,
     "handleType": "standard",
     "combinedAntresol": false,
-    "catalogOnly": true,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 4, строка 13: стыковочный левая, боковое открытие\n\nфасад 250, относительно низа 0",
+    "catalogOnly": false,
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 4, строка 13: ВМГС2_800; размеры 600×300×360; стыковочный левая, боковое открытие\n\nфасад 250, относительно низа 0",
     "defaultElevation": 2170,
     "minElevation": 1450,
     "opening": "side",
-    "pendingReason": "Название: 800 мм, габариты в прайсе: 600 мм. Требуется уточнение."
+    "article": "2.7.11",
+    "sourceSheet": 4,
+    "sourceRow": 13,
+    "sourceDimensions": [
+      600,
+      300,
+      360
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "reviewNote": "Название: 800 мм, графа размеров: 600 мм. Для этой антресоли сохранены 600 мм и фасад 250 мм из графы размеров и примечания.",
+    "sourceRemark": "стыковочный левая, боковое открытие\n\nфасад 250, относительно низа 0"
   },
   {
     "id": "2.7.12",
@@ -1432,9 +2010,20 @@ export const CORNER_MODULES = [
     "handleType": "standard",
     "combinedAntresol": false,
     "catalogOnly": false,
-    "sourceNote": "КМ прайс 06.08(1).xlsx, лист 4, строка 14: открытие вверх\nфасад 550, внизу база 300 - будет 0",
+    "sourceNote": "КМ прайс 06.08(2).xlsx, лист 4, строка 14: ВМГС2_900; размеры 900×300×360; открытие вверх\nфасад 550, внизу база 300 - будет 0",
     "defaultElevation": 2170,
     "minElevation": 1450,
-    "opening": "up"
+    "opening": "up",
+    "article": "2.7.12",
+    "sourceSheet": 4,
+    "sourceRow": 14,
+    "sourceDimensions": [
+      900,
+      300,
+      360
+    ],
+    "priceEstimated": false,
+    "articleEstimated": false,
+    "sourceRemark": "открытие вверх\nфасад 550, внизу база 300 - будет 0"
   }
 ];

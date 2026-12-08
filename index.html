@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#c82026" />
   <title>3D-конструктор кухни — Славная мебель</title>
-  <link rel="stylesheet" href="./src/styles.css" />
+  <link rel="stylesheet" href="./src/styles.css?v=2.1" />
   <script type="importmap">
   {
     "imports": {
@@ -21,7 +21,7 @@
       <div class="brand-mark"><img src="./assets/brand/logo-white.png" alt="Логотип Славная мебель"></div>
       <div>
         <strong>СЛАВНАЯ МЕБЕЛЬ</strong>
-        <span>Конструктор модульной кухни · MVP 1.3.48 · визуальный каталог декоров</span>
+        <span>Конструктор модульной кухни · MVP 2.1 · визуальный каталог декоров</span>
       </div>
     </div>
     <div class="top-actions">
@@ -70,26 +70,26 @@
 
       <div id="modules-panel" class="workspace-panel hidden">
         <div class="panel-title">Каталог модулей</div>
-        <div class="catalog-note">Выберите тип модуля, затем нужную модель и размер. Глубина в карточке указана с фасадом и техническим зазором, без ручек и столешницы.</div>
+        <div class="catalog-note">Выберите категорию, чтобы открыть каталог и добавить модули в проект.</div>
         <div id="module-tabs" class="module-tabs"></div>
-        <div class="catalog-search-wrap">
-          <label for="module-search">Поиск по модулю, артикулу или размеру</label>
-          <input id="module-search" class="catalog-search-input" type="search" placeholder="Например: пенал, 600 мм, 1.1.4">
-        </div>
-        <div id="catalog" class="catalog"></div>
 
         <div id="selected-module-section" class="section">
           <div class="section-title">Настройки выбранного модуля</div>
           <div id="module-settings-empty" class="empty-state">Выберите модуль в 3D, чтобы изменить доступные параметры.</div>
           <div id="module-settings" class="module-settings hidden">
             <div class="module-settings-name" id="module-settings-name"></div>
+            <div id="module-variant-setting" class="selection-height hidden">
+              <label id="module-variant-label" for="module-variant">Размер модуля</label>
+              <select id="module-variant" class="catalog-size-select" aria-labelledby="module-variant-label"></select>
+              <small id="module-variant-note">Размеры из каталога. Изменения применяются сразу, если хватает места.</small>
+            </div>
             <div id="furniture-facade-setting" class="module-color-setting material-setting">
               <label>Фасад выбранного модуля</label>
               <button id="facade-open" class="material-current-card" type="button">
                 <i id="facade-preview" class="material-preview"></i>
                 <span class="material-preview-text">
                   <b id="material-name">Фасад</b>
-                  <small>Томлесдрев · ЛДСП</small>
+                  <small id="facade-meta">Томлесдрев · ЛДСП</small>
                 </span>
                 <span class="material-change-label">Изменить</span>
               </button>
@@ -115,8 +115,8 @@
               </div>
               <small>Высоту можно менять и мышью — перетаскивайте настенный модуль вверх/вниз по стене. Система не позволит выйти выше потолка.</small>
             </div>
-            <div id="floor-module-note" class="module-rule-note hidden">Этот модуль устанавливается на пол, поэтому его высота фиксирована.</div>
-            <button id="delete-selected" class="btn btn-danger btn-full" type="button" title="Удалить выбранный модуль (Delete)" aria-keyshortcuts="Delete">Удалить модуль</button>
+            <div id="floor-module-note" class="module-rule-note hidden">Напольный модуль: высота установки от пола фиксирована.</div>
+            <label id="hinge-setting" class="selection-height hidden">Сторона открывания двери<select id="hinge-side" class="catalog-size-select"><option value="right">Правая</option><option value="left">Левая</option></select></label><button id="delete-selected" class="btn btn-danger btn-full" type="button" title="Удалить выбранный модуль (Delete)" aria-keyshortcuts="Delete">Удалить модуль</button>
           </div>
         </div>
 
@@ -297,7 +297,7 @@
         <div id="active-promo" class="active-promo hidden">
           <div class="promo-percent" id="active-promo-percent"></div>
           <div class="promo-copy"><span class="promo-name" id="active-promo-name"></span><span class="promo-target" id="active-promo-target"></span><span class="promo-period hidden" id="active-promo-period"></span></div>
-        </div><div id="pricing-status" class="pricing-status" role="status"></div>
+        </div><div id="pricing-status" class="pricing-status" role="status"></div><div id="material-availability-warning" class="material-availability-warning hidden" role="status"></div>
         <div class="section spec-section">
           <div class="section-title">Смета</div>
           <div id="spec" class="spec"><div class="empty-state">Смета пока пуста.</div></div>
@@ -313,6 +313,28 @@
   </main>
 
 
+  <div id="module-modal" class="material-modal module-modal hidden" aria-hidden="true">
+    <div class="material-modal-backdrop" data-module-close></div>
+    <div class="material-modal-dialog module-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="module-modal-title" tabindex="-1">
+      <div class="material-modal-head">
+        <div><b id="module-modal-title">Каталог модулей</b><span>Выберите модель, размер и добавьте в проект</span></div>
+        <button id="module-modal-close" class="material-modal-close" type="button" aria-label="Закрыть каталог"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <nav id="module-modal-categories" class="module-modal-categories" aria-label="Категории модулей"></nav>
+      <div class="material-modal-tools module-modal-tools">
+        <label class="catalog-search-wrap module-series-wrap"><span>Серия модулей</span><select id="module-series" class="catalog-size-select"><option value="all">Все серии</option><option value="standard">Обычная ручка</option><option value="gola">Gola</option><option value="integrated">Интегрированная ручка</option></select></label>
+        <label class="catalog-search-wrap module-search-wrap"><span>Поиск в категории</span><input id="module-search" class="catalog-search-input" type="search" placeholder="Название, артикул или размер"></label>
+        <button id="module-filter-reset" class="btn btn-ghost" type="button">Сбросить</button>
+      </div>
+      <div class="module-modal-meta"><span id="module-modal-count" aria-live="polite"></span><span>Габариты с фасадом, без ручек и столешницы</span></div>
+      <div id="catalog" class="catalog module-modal-grid"></div>
+      <div class="module-modal-footer">
+        <div><b id="module-modal-added">Добавлено: 0</b><span id="module-modal-status" role="status" aria-live="polite">Можно добавить несколько модулей подряд.</span></div>
+        <button id="module-modal-done" class="btn btn-primary" type="button">Вернуться к проекту</button>
+      </div>
+    </div>
+  </div>
+
   <div id="material-modal" class="material-modal hidden" aria-hidden="true">
     <div class="material-modal-backdrop" data-material-close="1"></div>
     <div class="material-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="material-modal-title">
@@ -321,7 +343,7 @@
           <b id="material-modal-title">Выберите материал</b>
           <span id="material-modal-subtitle">Каталог доступных декоров</span>
         </div>
-        <button id="material-modal-close" class="material-modal-close" type="button" aria-label="Закрыть">×</button>
+        <button id="material-modal-close" class="material-modal-close" type="button" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="material-modal-tools">
         <div id="material-category-chips" class="material-filter-chips material-category-chips"></div>
@@ -347,6 +369,6 @@
     <div><b>Не удалось запустить WebGL.</b><br>Откройте приложение в актуальном Chrome / Edge / Safari.</div>
   </div>
 
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=2.1"></script>
 </body>
 </html>
